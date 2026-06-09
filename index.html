@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK Cars — Sales & Exchanging · Puducherry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   TOKENS — Bright & Golden
+══════════════════════════════════════ */
+:root{
+  --cream:#fffbf0;
+  --cream2:#fff8e6;
+  --cream3:#fef3d0;
+  --white:#ffffff;
+  --ink:#1a1206;
+  --ink2:#2d1f08;
+  --ink3:#3d2b0f;
+  --gold:#e8a020;
+  --gold2:#f5b731;
+  --gold3:#fcd057;
+  --gold4:#ffe88a;
+  --goldD:#b87d14;
+  --goldG:linear-gradient(135deg,#e8a020 0%,#f5b731 40%,#fcd057 70%,#f5b731 100%);
+  --goldGv:linear-gradient(180deg,#e8a020,#fcd057);
+  --amber:#d4760a;
+  --orange:#e06010;
+  --wa:#22c55e;
+  --red:#e53535;
+  --blue:#2563eb;
+  --muted:#8a7250;
+  --muted2:#bfa87a;
+  --border:rgba(232,160,32,0.25);
+  --border2:rgba(232,160,32,0.5);
+  --border3:rgba(232,160,32,0.8);
+  --card:#ffffff;
+  --shadow:0 4px 24px rgba(184,125,20,0.15);
+  --shadow2:0 12px 48px rgba(184,125,20,0.22);
+  --shadow3:0 24px 80px rgba(184,125,20,0.3);
+  --r:14px;
+  --r2:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--cream3);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px;}
+img{display:block;max-width:100%;}
+
+/* ══════════════════════════════════════
+   SPLASH
+══════════════════════════════════════ */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  transition:opacity 0.9s ease,visibility 0.9s;
+}
+#splash.away{opacity:0;visibility:hidden;pointer-events:none;}
+.sp-logo{
+  width:90px;height:90px;border-radius:50%;
+  background:var(--goldG);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--ink);
+  margin-bottom:28px;
+  box-shadow:0 0 0 12px rgba(232,160,32,0.15),0 0 0 24px rgba(232,160,32,0.07);
+  animation:spPulse 2s ease-in-out infinite;
+}
+@keyframes spPulse{0%,100%{box-shadow:0 0 0 12px rgba(232,160,32,0.15),0 0 0 24px rgba(232,160,32,0.07);}50%{box-shadow:0 0 0 18px rgba(232,160,32,0.1),0 0 0 36px rgba(232,160,32,0.04);}}
+.sp-name{font-family:'Playfair Display',serif;font-size:clamp(26px,6vw,44px);font-weight:900;color:var(--white);letter-spacing:3px;margin-bottom:6px;}
+.sp-tag{font-size:11px;letter-spacing:5px;color:var(--gold3);text-transform:uppercase;font-weight:600;margin-bottom:36px;opacity:0;animation:fadeIn 0.5s 1s forwards;}
+.sp-bar-wrap{width:200px;height:3px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;}
+.sp-bar{height:100%;width:0;background:var(--goldG);animation:spBar 2.5s cubic-bezier(0.25,1,0.5,1) forwards;}
+@keyframes spBar{0%{width:0}70%{width:75%}100%{width:100%}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:700;
+  height:68px;
+  background:rgba(255,251,240,0.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(14px,4%,60px);
+  transform:translateY(-100%);
+  animation:navIn 0.5s 3s ease forwards;
+  box-shadow:0 2px 20px rgba(184,125,20,0.1);
+}
+@keyframes navIn{to{transform:none}}
+nav.scrolled{box-shadow:0 4px 30px rgba(184,125,20,0.18);}
+
+.n-logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.n-logo-badge{
+  width:42px;height:42px;border-radius:50%;background:var(--goldG);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:var(--ink);
+  box-shadow:0 2px 12px rgba(232,160,32,0.4);flex-shrink:0;
+}
+.n-logo-txt .n1{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--ink);display:block;line-height:1;}
+.n-logo-txt .n2{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:700;}
+
+.n-links{display:flex;gap:6px;list-style:none;}
+.n-links a{
+  padding:7px 14px;border-radius:8px;
+  font-size:13px;font-weight:600;color:var(--ink2);
+  text-decoration:none;transition:all 0.2s;letter-spacing:0.3px;
+}
+.n-links a:hover,.n-links a.active{background:var(--cream3);color:var(--amber);}
+
+.n-actions{display:flex;align-items:center;gap:8px;}
+.n-cart-btn{
+  position:relative;
+  width:44px;height:44px;border-radius:12px;
+  background:var(--cream3);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:20px;transition:all 0.2s;
+  text-decoration:none;
+}
+.n-cart-btn:hover{background:var(--gold3);border-color:var(--gold);}
+.cart-count{
+  position:absolute;top:-5px;right:-5px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red);color:#fff;
+  font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--cream);
+}
+.n-wa-btn{
+  display:flex;align-items:center;gap:7px;
+  background:var(--wa);color:#fff;
+  padding:10px 18px;border-radius:10px;
+  font-size:12px;font-weight:700;letter-spacing:0.5px;
+  text-decoration:none;transition:all 0.25s;
+  box-shadow:0 3px 12px rgba(34,197,94,0.35);
+  white-space:nowrap;
+}
+.n-wa-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,197,94,0.45);}
+.n-wa-btn svg{width:16px;height:16px;fill:#fff;flex-shrink:0;}
+.n-ham{
+  display:none;width:42px;height:42px;border-radius:10px;
+  background:var(--cream3);border:1px solid var(--border);
+  flex-direction:column;gap:5px;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.n-ham span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:all 0.3s;}
+
+/* Mobile drawer */
+.m-drawer{
+  display:none;position:fixed;inset:0;z-index:690;
+  background:var(--cream);
+  flex-direction:column;
+  padding:80px 28px 28px;
+  transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.77,0,0.18,1);
+  overflow-y:auto;
+}
+.m-drawer.open{transform:none;}
+.m-drawer a{
+  display:block;font-size:22px;font-family:'Playfair Display',serif;font-weight:700;
+  color:var(--ink);text-decoration:none;padding:14px 0;
+  border-bottom:1px solid var(--border);transition:color 0.2s;
+}
+.m-drawer a:hover{color:var(--amber);}
+.m-close{
+  position:absolute;top:18px;right:20px;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--cream3);border:1px solid var(--border);
+  font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.m-close:hover{background:var(--red);color:#fff;}
+.m-cart-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:24px;padding-top:24px;
+}
+
+/* ══════════════════════════════════════
+   CART SIDEBAR
+══════════════════════════════════════ */
+.cart-overlay{
+  position:fixed;inset:0;z-index:800;
+  background:rgba(26,18,6,0.5);
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{
+  position:fixed;top:0;right:0;bottom:0;z-index:810;
+  width:min(420px,100vw);
+  background:var(--white);
+  box-shadow:-8px 0 60px rgba(0,0,0,0.2);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.77,0,0.18,1);
+}
+.cart-sidebar.open{transform:none;}
+.cart-head{
+  padding:20px 22px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--cream);
+}
+.cart-head h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;}
+.cart-close{
+  width:36px;height:36px;border-radius:50%;background:var(--cream3);border:none;
+  font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.cart-items{flex:1;overflow-y:auto;padding:16px;}
+.cart-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:12px;color:var(--muted);
+}
+.cart-empty .ce-ico{font-size:64px;opacity:0.4;}
+.cart-empty p{font-size:15px;font-weight:500;}
+.cart-item{
+  display:flex;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--border);align-items:flex-start;
+}
+.ci-img{
+  width:80px;height:65px;border-radius:10px;overflow:hidden;
+  background:var(--cream3);flex-shrink:0;
+}
+.ci-img img{width:100%;height:100%;object-fit:cover;}
+.ci-body{flex:1;}
+.ci-name{font-weight:700;font-size:14px;margin-bottom:2px;}
+.ci-year{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.ci-price{font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--amber);}
+.ci-rm{
+  background:none;border:none;color:var(--muted);font-size:18px;
+  cursor:pointer;padding:4px;transition:color 0.2s;
+}
+.ci-rm:hover{color:var(--red);}
+.cart-foot{
+  padding:18px 22px;border-top:1px solid var(--border);
+  background:var(--cream);
+}
+.cart-total{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:14px;
+}
+.cart-total span{font-weight:700;font-size:15px;}
+.cart-total strong{font-family:'Playfair Display',serif;font-size:22px;color:var(--amber);}
+.btn-checkout{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;background:var(--goldG);
+  color:var(--ink);padding:15px;border-radius:12px;
+  font-size:14px;font-weight:800;letter-spacing:1px;
+  text-decoration:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 6px 24px rgba(232,160,32,0.4);transition:all 0.3s;
+}
+.btn-checkout:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,160,32,0.5);}
+.btn-wa-order{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;background:var(--wa);
+  color:#fff;padding:13px;border-radius:12px;
+  font-size:13px;font-weight:700;margin-top:10px;
+  text-decoration:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all 0.25s;
+}
+.btn-wa-order:hover{background:#16a34a;}
+.btn-wa-order svg{width:18px;height:18px;fill:#fff;}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:68px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--cream) 0%,var(--cream2) 50%,var(--cream3) 100%);
+}
+.hero-bg-circles{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.hbc1{position:absolute;top:-15%;right:-10%;width:min(700px,80vw);height:min(700px,80vw);border-radius:50%;background:radial-gradient(circle,rgba(245,183,49,0.18) 0%,transparent 65%);animation:hbcFloat 9s ease-in-out infinite alternate;}
+.hbc2{position:absolute;bottom:-20%;left:-5%;width:min(500px,60vw);height:min(500px,60vw);border-radius:50%;background:radial-gradient(circle,rgba(232,160,32,0.12) 0%,transparent 65%);animation:hbcFloat 12s ease-in-out infinite alternate-reverse;}
+@keyframes hbcFloat{0%{transform:translate(0,0) scale(1);}100%{transform:translate(30px,-30px) scale(1.05);}}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(232,160,32,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(232,160,32,0.04) 1px,transparent 1px);background-size:60px 60px;}
+
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:40px;align-items:center;
+  width:100%;max-width:1300px;margin:0 auto;
+  padding:clamp(30px,5vw,80px) clamp(16px,5%,70px);
+}
+.hero-left{opacity:0;animation:hlIn 0.8s 3.1s ease forwards;}
+@keyframes hlIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+.h-tag{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(232,160,32,0.12);border:1px solid var(--border2);
+  padding:7px 16px;border-radius:50px;margin-bottom:22px;
+}
+.h-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:dotBlink 1.5s infinite;}
+@keyframes dotBlink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.h-tag span{font-size:11px;letter-spacing:2px;color:var(--amber);text-transform:uppercase;font-weight:700;}
+
+.h-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5.5vw,78px);
+  line-height:1.0;font-weight:900;margin-bottom:20px;
+}
+.h-title .t1{display:block;color:var(--ink);}
+.h-title .t2{
+  display:block;font-style:italic;
+  background:var(--goldG);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.h-title .t3{display:block;color:var(--ink);opacity:0.18;-webkit-text-stroke:1.5px var(--gold);}
+.h-desc{font-size:15px;color:var(--muted);line-height:1.8;max-width:460px;margin-bottom:36px;font-weight:400;}
+
+.h-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--goldG);color:var(--ink);
+  padding:14px 30px;border-radius:12px;
+  font-weight:800;font-size:13px;letter-spacing:0.5px;
+  text-decoration:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 6px 24px rgba(232,160,32,0.4);transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,0.3) 50%,transparent 70%);transform:translateX(-100%);transition:transform 0.5s;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(232,160,32,0.55);}
+.btn-primary:hover::after{transform:translateX(100%);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--white);color:var(--ink);
+  padding:14px 30px;border-radius:12px;
+  font-weight:700;font-size:13px;
+  text-decoration:none;border:1.5px solid var(--border2);
+  transition:all 0.3s;font-family:'Outfit',sans-serif;
+}
+.btn-secondary:hover{background:var(--cream3);border-color:var(--gold);}
+
+.h-stats{display:flex;gap:0;padding-top:28px;border-top:1px solid var(--border);}
+.hst{text-align:center;flex:1;padding:0 16px;border-right:1px solid var(--border);}
+.hst:last-child{border-right:none;}
+.hst-n{font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,40px);font-weight:900;background:var(--goldG);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.hst-l{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-top:4px;}
+
+.hero-right{
+  position:relative;
+  opacity:0;animation:hrIn 0.8s 3.2s ease forwards;
+}
+@keyframes hrIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:none;}}
+.hero-img-main{
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(184,125,20,0.25);
+  aspect-ratio:4/3;
+  position:relative;
+}
+.hero-img-main img{width:100%;height:100%;object-fit:cover;}
+.hero-img-main::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(26,18,6,0.4));}
+.h-float-card{
+  position:absolute;bottom:-16px;left:-16px;
+  background:var(--white);border-radius:16px;
+  border:1.5px solid var(--border2);
+  padding:16px 20px;
+  box-shadow:var(--shadow2);
+  animation:floatY 4s ease-in-out infinite;
+}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.hfc-label{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:8px;}
+.hfc-nums{display:flex;gap:20px;}
+.hfc-n{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--ink);line-height:1;}
+.hfc-n small{display:block;font-family:'Outfit',sans-serif;font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.h-corner-deco{position:absolute;top:16px;right:-8px;width:70px;height:70px;border-top:3px solid var(--gold);border-right:3px solid var(--gold);border-radius:0 16px 0 0;}
+
+/* ══════════════════════════════════════
+   TICKER
+══════════════════════════════════════ */
+.ticker{background:var(--goldG);padding:12px 0;overflow:hidden;}
+.t-track{display:flex;width:max-content;animation:tickScroll 22s linear infinite;}
+.t-item{display:flex;align-items:center;gap:10px;padding:0 28px;font-size:12px;font-weight:800;letter-spacing:2.5px;color:var(--ink);text-transform:uppercase;white-space:nowrap;}
+.t-sep{width:5px;height:5px;border-radius:50%;background:rgba(26,18,6,0.3);}
+@keyframes tickScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══════════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════════ */
+.sec{padding:clamp(60px,8vw,110px) clamp(14px,5%,72px);}
+.sec-alt{background:var(--cream2);}
+.sec-white{background:var(--white);}
+.sec-dark{background:var(--ink);color:var(--cream);}
+.sec-center{text-align:center;}
+.sec-max{max-width:1300px;margin:0 auto;}
+
+.s-label{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:10px;
+}
+.s-label-line{width:24px;height:2px;background:var(--gold);border-radius:2px;}
+.s-label span{font-size:10px;letter-spacing:4px;color:var(--amber);text-transform:uppercase;font-weight:800;}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,52px);font-weight:900;line-height:1.05;margin-bottom:10px;}
+.s-title em{font-style:italic;background:var(--goldG);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.s-desc{font-size:14px;color:var(--muted);line-height:1.8;max-width:520px;font-weight:400;}
+
+/* ══════════════════════════════════════
+   SEARCH / FILTER BAR
+══════════════════════════════════════ */
+.search-bar-wrap{
+  background:var(--white);border:1.5px solid var(--border2);
+  border-radius:16px;padding:20px 24px;
+  box-shadow:var(--shadow);margin-bottom:36px;
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+}
+.search-input-wrap{
+  flex:1;min-width:200px;position:relative;
+}
+.search-input-wrap input{
+  width:100%;padding:12px 16px 12px 44px;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-size:14px;font-family:'Outfit',sans-serif;background:var(--cream);
+  outline:none;transition:border-color 0.2s;color:var(--ink);
+}
+.search-input-wrap input:focus{border-color:var(--gold);}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none;}
+.search-select{
+  padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;
+  font-size:13px;font-family:'Outfit',sans-serif;
+  background:var(--cream);color:var(--ink);outline:none;
+  cursor:pointer;transition:border-color 0.2s;min-width:140px;
+}
+.search-select:focus{border-color:var(--gold);}
+.search-btn{
+  padding:12px 24px;background:var(--goldG);
+  border:none;border-radius:10px;
+  font-size:13px;font-weight:800;color:var(--ink);
+  cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 4px 16px rgba(232,160,32,0.35);
+  transition:all 0.25s;white-space:nowrap;
+}
+.search-btn:hover{transform:translateY(-2px);}
+
+/* Filter pills */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.fpill{
+  padding:8px 20px;border-radius:50px;border:1.5px solid var(--border);
+  background:var(--white);color:var(--muted);
+  font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  cursor:pointer;transition:all 0.22s;font-family:'Outfit',sans-serif;
+}
+.fpill:hover,.fpill.on{background:var(--goldG);color:var(--ink);border-color:transparent;box-shadow:0 4px 14px rgba(232,160,32,0.35);}
+
+/* ══════════════════════════════════════
+   SORT & VIEW
+══════════════════════════════════════ */
+.grid-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:10px;
+}
+.grid-count{font-size:13px;color:var(--muted);font-weight:500;}
+.grid-count strong{color:var(--ink);}
+.sort-wrap{display:flex;align-items:center;gap:8px;}
+.sort-wrap label{font-size:12px;color:var(--muted);font-weight:600;}
+.sort-wrap select{
+  padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:12px;font-family:'Outfit',sans-serif;background:var(--white);
+  color:var(--ink);outline:none;cursor:pointer;
+}
+.view-toggle{display:flex;gap:4px;}
+.view-btn{
+  width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--white);font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.view-btn.on{background:var(--goldG);border-color:transparent;}
+
+/* ══════════════════════════════════════
+   CAR CARDS
+══════════════════════════════════════ */
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.c-grid.list-view{grid-template-columns:1fr;}
+
+.cc{
+  background:var(--white);border-radius:18px;
+  border:1.5px solid var(--border);overflow:hidden;
+  transition:transform 0.4s cubic-bezier(0.23,1,0.32,1),box-shadow 0.4s,border-color 0.3s;
+  position:relative;
+}
+.cc:hover{transform:translateY(-10px);box-shadow:var(--shadow3);border-color:var(--border2);}
+.cc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--goldG);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;z-index:3;}
+.cc:hover::before{transform:scaleX(1);}
+
+/* List view card */
+.c-grid.list-view .cc{display:flex;gap:0;}
+.c-grid.list-view .cc-img{width:280px;flex-shrink:0;}
+.c-grid.list-view .cc-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;}
+
+.cc-img{position:relative;height:220px;overflow:hidden;background:var(--cream3);}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
+.cc:hover .cc-img img{transform:scale(1.07);}
+.cc-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(26,18,6,0.5));}
+
+.cc-badges{position:absolute;top:12px;left:12px;z-index:2;display:flex;gap:6px;flex-wrap:wrap;}
+.cc-badge{
+  font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 11px;border-radius:50px;
+}
+.b-sale{background:var(--goldG);color:var(--ink);}
+.b-exc{background:rgba(34,197,94,0.15);color:#16a34a;border:1px solid rgba(34,197,94,0.3);}
+.b-hot{background:rgba(229,53,53,0.12);color:var(--red);border:1px solid rgba(229,53,53,0.3);}
+.b-new{background:rgba(37,99,235,0.1);color:var(--blue);border:1px solid rgba(37,99,235,0.25);}
+.b-prem{background:rgba(232,160,32,0.15);color:var(--amber);border:1px solid var(--border2);}
+
+.wishlist-btn{
+  position:absolute;top:12px;right:12px;z-index:3;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);
+  border:none;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.wishlist-btn:hover,.wishlist-btn.wished{color:var(--red);}
+
+.cc-price-wrap{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  padding:18px 16px 12px;
+  background:linear-gradient(to top,rgba(26,18,6,0.7),transparent);
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.cc-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold3);line-height:1;}
+.cc-price sup{font-size:15px;}
+.cc-compare{
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.3);color:#fff;
+  padding:5px 10px;border-radius:6px;font-size:9px;font-weight:700;
+  letter-spacing:1px;cursor:pointer;transition:all 0.2s;
+}
+.cc-compare:hover,.cc-compare.on{background:var(--gold);color:var(--ink);}
+
+.cc-body{padding:16px 18px 18px;}
+.cc-cat{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:800;margin-bottom:4px;}
+.cc-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;color:var(--ink);margin-bottom:2px;line-height:1.2;}
+.cc-yr{font-size:11px;color:var(--muted);margin-bottom:12px;font-weight:500;}
+
+.cc-specs{display:flex;gap:0;margin-bottom:14px;background:var(--cream);border-radius:10px;overflow:hidden;}
+.csp{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 6px;border-right:1px solid var(--border);}
+.csp:last-child{border-right:none;}
+.csp-ico{font-size:16px;margin-bottom:2px;}
+.csp-val{font-size:10px;font-weight:700;color:var(--ink);text-align:center;}
+.csp-lbl{font-size:8px;color:var(--muted);letter-spacing:1px;text-align:center;}
+
+.cc-divider{height:1px;background:var(--border);margin-bottom:14px;}
+
+.cc-actions{display:flex;gap:8px;}
+.cc-enquire{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(34,197,94,0.08);border:1.5px solid rgba(34,197,94,0.25);
+  color:#15803d;padding:11px;border-radius:10px;
+  font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;font-family:'Outfit',sans-serif;transition:all 0.25s;
+}
+.cc-enquire svg{width:16px;height:16px;fill:currentColor;flex-shrink:0;}
+.cc-enquire:hover{background:var(--wa);color:#fff;border-color:var(--wa);}
+.cc-add-cart{
+  width:44px;height:44px;border-radius:10px;flex-shrink:0;
+  background:var(--cream3);border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;cursor:pointer;transition:all 0.25s;
+}
+.cc-add-cart:hover{background:var(--gold3);border-color:var(--gold);}
+
+/* ══════════════════════════════════════
+   BIKE CARDS
+══════════════════════════════════════ */
+.b-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+.bc{
+  background:var(--white);border-radius:16px;border:1.5px solid var(--border);
+  overflow:hidden;transition:transform 0.4s ease,box-shadow 0.4s,border-color 0.3s;
+  position:relative;
+}
+.bc:hover{transform:translateY(-9px);box-shadow:var(--shadow2);border-color:var(--border2);}
+.bc-img{height:185px;overflow:hidden;background:var(--cream3);position:relative;}
+.bc-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
+.bc:hover .bc-img img{transform:scale(1.1);}
+.bc-wl{
+  position:absolute;top:10px;right:10px;z-index:2;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.9);border:none;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.bc-body{padding:14px 16px 16px;}
+.bc-brand{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;font-weight:800;margin-bottom:3px;}
+.bc-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:3px;}
+.bc-yr{font-size:10px;color:var(--muted);margin-bottom:8px;}
+.bc-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--amber);margin-bottom:12px;}
+.bc-price sup{font-size:12px;}
+.bc-actions{display:flex;gap:6px;}
+.bc-enquire{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:rgba(34,197,94,0.08);border:1.5px solid rgba(34,197,94,0.25);color:#15803d;
+  padding:9px;border-radius:8px;
+  font-size:10px;font-weight:800;letter-spacing:1px;
+  text-decoration:none;font-family:'Outfit',sans-serif;transition:all 0.25s;
+}
+.bc-enquire svg{width:14px;height:14px;fill:currentColor;}
+.bc-enquire:hover{background:var(--wa);color:#fff;border-color:var(--wa);}
+.bc-cart{
+  width:38px;height:38px;border-radius:8px;flex-shrink:0;
+  background:var(--cream3);border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;
+  transition:all 0.25s;
+}
+.bc-cart:hover{background:var(--gold3);}
+
+/* ══════════════════════════════════════
+   COMPARE TRAY
+══════════════════════════════════════ */
+.compare-tray{
+  position:fixed;bottom:0;left:0;right:0;z-index:750;
+  background:var(--white);border-top:2px solid var(--gold);
+  padding:14px clamp(14px,5%,60px);
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  box-shadow:0 -8px 40px rgba(184,125,20,0.18);
+  transform:translateY(100%);transition:transform 0.4s ease;
+}
+.compare-tray.open{transform:none;}
+.ct-label{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
+.ct-items{display:flex;gap:10px;flex:1;flex-wrap:wrap;}
+.ct-item{
+  background:var(--cream3);border:1.5px solid var(--border2);
+  border-radius:10px;padding:8px 14px;
+  font-size:12px;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.ct-rm{background:none;border:none;font-size:14px;cursor:pointer;color:var(--muted);}
+.ct-rm:hover{color:var(--red);}
+.ct-compare-btn{
+  padding:11px 24px;background:var(--goldG);
+  border:none;border-radius:10px;
+  font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;font-family:'Outfit',sans-serif;
+  white-space:nowrap;transition:all 0.2s;
+}
+.ct-clear{
+  padding:11px 16px;background:var(--cream3);
+  border:1.5px solid var(--border);border-radius:10px;
+  font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:'Outfit',sans-serif;
+}
+
+/* ══════════════════════════════════════
+   COMPARE MODAL
+══════════════════════════════════════ */
+.compare-modal-overlay{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(26,18,6,0.6);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.compare-modal-overlay.open{display:flex;}
+.compare-modal{
+  background:var(--white);border-radius:20px;
+  max-width:900px;width:100%;max-height:90vh;overflow-y:auto;
+  box-shadow:0 30px 100px rgba(0,0,0,0.3);
+}
+.cm-head{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:var(--white);z-index:1;
+}
+.cm-head h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;}
+.cm-close{width:36px;height:36px;border-radius:50%;background:var(--cream3);border:none;font-size:18px;cursor:pointer;}
+.cm-body{padding:20px 24px;}
+.cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.cm-card{text-align:center;}
+.cm-car-img{width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.cm-car-img img{width:100%;height:100%;object-fit:cover;}
+.cm-car-name{font-family:'Playfair Display',serif;font-weight:900;font-size:16px;margin-bottom:4px;}
+.cm-car-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--amber);margin-bottom:14px;}
+.cm-specs-table{width:100%;border-collapse:collapse;}
+.cm-specs-table td{padding:7px 10px;font-size:12px;border-bottom:1px solid var(--border);}
+.cm-specs-table td:first-child{color:var(--muted);font-weight:600;}
+.cm-specs-table td:last-child{font-weight:700;text-align:right;}
+
+/* ══════════════════════════════════════
+   EXCHANGE SECTION
+══════════════════════════════════════ */
+.exc-sec{background:var(--ink);color:var(--white);position:relative;overflow:hidden;}
+.exc-sec::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 80% 50%,rgba(232,160,32,0.1),transparent);
+}
+.exc-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);
+  align-items:center;position:relative;z-index:1;
+}
+.exc-steps{display:flex;flex-direction:column;gap:0;margin:28px 0 36px;}
+.exc-step{display:flex;gap:18px;position:relative;}
+.exc-step:not(:last-child)::before{
+  content:'';position:absolute;left:21px;top:48px;
+  width:1px;height:calc(100% - 16px);
+  background:linear-gradient(to bottom,var(--gold),transparent);
+}
+.exc-num{
+  width:44px;height:44px;flex-shrink:0;border-radius:50%;
+  background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:900;color:var(--gold2);
+}
+.exc-info{padding:10px 0 28px;}
+.exc-info h4{font-weight:700;font-size:15px;color:var(--white);margin-bottom:4px;}
+.exc-info p{font-size:12px;color:rgba(255,251,240,0.5);line-height:1.6;}
+.exc-cards{display:flex;flex-direction:column;gap:12px;}
+.exc-card{
+  background:rgba(255,251,240,0.04);border:1px solid rgba(232,160,32,0.2);
+  border-radius:14px;padding:18px;
+  display:flex;align-items:center;gap:14px;transition:all 0.3s;
+}
+.exc-card:hover{border-color:rgba(232,160,32,0.5);background:rgba(232,160,32,0.06);transform:translateX(8px);}
+.exc-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:rgba(232,160,32,0.1);border:1px solid rgba(232,160,32,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.exc-card h4{font-size:14px;font-weight:700;color:var(--white);margin-bottom:2px;}
+.exc-card p{font-size:11px;color:rgba(255,251,240,0.5);}
+
+/* ══════════════════════════════════════
+   WHY US
+══════════════════════════════════════ */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;border-radius:20px;overflow:hidden;border:1.5px solid var(--border);}
+.wc{
+  background:var(--white);padding:34px 24px;position:relative;overflow:hidden;
+  border-right:1px solid var(--border);transition:all 0.3s;
+}
+.wc:last-child{border-right:none;}
+.wc:hover{background:var(--cream3);transform:translateY(-4px);box-shadow:0 12px 40px rgba(184,125,20,0.15);}
+.wc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--goldG);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.wc:hover::after{transform:scaleX(1);}
+.wc-num{font-family:'Playfair Display',serif;font-size:60px;font-weight:900;color:rgba(232,160,32,0.07);position:absolute;top:6px;right:14px;line-height:1;}
+.wc-icon{font-size:28px;margin-bottom:14px;}
+.wc h4{font-family:'Playfair Display',serif;font-size:17px;font-weight:900;color:var(--ink);margin-bottom:8px;}
+.wc p{font-size:12px;color:var(--muted);line-height:1.7;}
+
+/* ══════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════ */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.tc{
+  background:var(--white);border-radius:16px;border:1.5px solid var(--border);
+  padding:26px;position:relative;overflow:hidden;transition:box-shadow 0.3s,border-color 0.3s;
+}
+.tc:hover{box-shadow:var(--shadow2);border-color:var(--border2);}
+.tc-q{position:absolute;top:4px;right:16px;font-family:'Playfair Display',serif;font-size:80px;font-weight:900;color:rgba(232,160,32,0.08);line-height:1;}
+.tc-stars{font-size:14px;margin-bottom:12px;letter-spacing:3px;color:var(--gold);}
+.tc-text{font-size:13px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:18px;}
+.tc-auth{display:flex;align-items:center;gap:11px;}
+.tc-av{
+  width:42px;height:42px;border-radius:50%;border:2px solid var(--border2);
+  background:var(--cream3);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.tc-name{font-weight:800;font-size:14px;color:var(--ink);}
+.tc-role{font-size:10px;color:var(--muted);letter-spacing:1px;}
+
+/* ══════════════════════════════════════
+   CTA SECTION
+══════════════════════════════════════ */
+.cta-sec{
+  background:var(--goldG);position:relative;overflow:hidden;
+  text-align:center;
+}
+.cta-sec::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 60px,rgba(255,255,255,0.06) 60px,rgba(255,255,255,0.06) 61px);
+}
+.cta-inner{position:relative;z-index:1;max-width:680px;margin:0 auto;}
+.cta-inner h2{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,4.5vw,52px);
+  font-weight:900;color:var(--ink);margin-bottom:12px;
+}
+.cta-inner p{font-size:15px;color:rgba(26,18,6,0.7);line-height:1.8;margin-bottom:36px;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-dark{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--ink);color:var(--gold3);
+  padding:14px 30px;border-radius:12px;
+  font-weight:800;font-size:13px;
+  text-decoration:none;border:none;cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 6px 24px rgba(0,0,0,0.25);transition:all 0.3s;
+}
+.btn-dark:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,0,0,0.35);}
+.btn-white{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,0.9);color:var(--amber);
+  padding:14px 30px;border-radius:12px;
+  font-weight:800;font-size:13px;
+  text-decoration:none;font-family:'Outfit',sans-serif;
+  transition:all 0.3s;
+}
+.btn-white:hover{background:var(--white);transform:translateY(-3px);}
+
+/* Info cards */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px;}
+.ic{
+  background:rgba(255,255,255,0.85);border:1.5px solid rgba(255,255,255,0.6);
+  border-radius:14px;padding:20px;
+  display:flex;gap:12px;align-items:flex-start;
+  transition:all 0.3s;text-align:left;
+}
+.ic:hover{background:var(--white);transform:translateY(-4px);box-shadow:var(--shadow);}
+.ic-ico{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  background:rgba(232,160,32,0.15);
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+.ic h5{font-weight:800;font-size:12px;color:var(--ink);margin-bottom:3px;}
+.ic p{font-size:11px;color:rgba(26,18,6,0.6);line-height:1.5;}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{
+  background:var(--ink2);color:var(--cream);
+  border-top:3px solid var(--gold);
+  padding:clamp(48px,5vw,70px) clamp(14px,5%,72px) 24px;
+}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;margin-bottom:44px;}
+.fb-logo{display:flex;align-items:center;gap:11px;margin-bottom:12px;}
+.fb-logo .badge{width:40px;height:40px;border-radius:50%;background:var(--goldG);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:900;color:var(--ink);}
+.fb-logo .nm{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--white);}
+.fb-logo .tg{font-size:9px;letter-spacing:3px;color:var(--gold2);text-transform:uppercase;font-weight:700;}
+.fb p{font-size:13px;color:rgba(255,251,240,0.45);line-height:1.8;max-width:280px;}
+.fc h4{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:14px;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.fc ul a{font-size:13px;color:rgba(255,251,240,0.5);text-decoration:none;transition:color 0.2s;}
+.fc ul a:hover{color:var(--gold2);}
+.ft-bot{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  border-top:1px solid rgba(232,160,32,0.1);padding-top:20px;
+}
+.ft-bot p{font-size:11px;color:rgba(255,251,240,0.3);}
+.socs{display:flex;gap:8px;}
+.soc{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(232,160,32,0.08);border:1px solid rgba(232,160,32,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  text-decoration:none;transition:all 0.25s;
+}
+.soc:hover{background:var(--gold);transform:translateY(-3px);}
+
+/* Floating WA */
+.fwa{
+  position:fixed;bottom:24px;right:24px;z-index:770;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--wa);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 28px rgba(34,197,94,0.45);text-decoration:none;
+  animation:fwaFloat 4s ease-in-out infinite;
+}
+@keyframes fwaFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.fwa:hover{animation:none;transform:scale(1.12);}
+.fwa svg{width:28px;height:28px;fill:#fff;}
+.fwa-pulse{
+  position:absolute;width:70px;height:70px;border-radius:50%;
+  border:2px solid rgba(34,197,94,0.4);
+  animation:fwaPulse 2.2s ease-out infinite;
+}
+@keyframes fwaPulse{0%{transform:scale(0.8);opacity:1;}100%{transform:scale(1.6);opacity:0;}}
+
+/* Scroll top */
+#stb{
+  position:fixed;bottom:90px;right:26px;z-index:770;
+  width:40px;height:40px;border-radius:12px;
+  background:var(--white);border:1.5px solid var(--border2);
+  color:var(--amber);font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;opacity:0;pointer-events:none;
+  box-shadow:var(--shadow);
+}
+#stb.show{opacity:1;pointer-events:all;}
+#stb:hover{background:var(--gold3);}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  z-index:900;
+  background:var(--ink);color:var(--gold3);
+  padding:12px 24px;border-radius:50px;
+  font-size:13px;font-weight:700;
+  box-shadow:0 8px 30px rgba(0,0,0,0.3);
+  opacity:0;transition:all 0.35s;pointer-events:none;white-space:nowrap;
+  display:flex;align-items:center;gap:9px;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ══════════════════════════════════════
+   REVEAL ANIMATIONS
+══════════════════════════════════════ */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rv.in{opacity:1;transform:none;}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rv-l.in{opacity:1;transform:none;}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rv-r.in{opacity:1;transform:none;}
+.d1{transition-delay:0.07s;}.d2{transition-delay:0.14s;}.d3{transition-delay:0.21s;}
+.d4{transition-delay:0.28s;}.d5{transition-delay:0.35s;}.d6{transition-delay:0.42s;}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1100px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:block;}
+  .hero-img-main{max-width:720px;margin:0 auto;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .t-grid{grid-template-columns:repeat(2,1fr);}
+  .info-grid{grid-template-columns:repeat(2,1fr);}
+  .ft-top{grid-template-columns:1fr 1fr;}
+  .exc-grid{grid-template-columns:1fr;gap:40px;}
+}
+@media(max-width:860px){
+  nav{padding:0 18px;}
+  .n-links,.n-wa-btn-desktop{display:none;}
+  .n-actions{gap:6px;}
+  .n-ham{display:flex;}
+  .m-drawer{display:flex;}
+  .hero-inner{gap:28px;}
+  .hero-left{text-align:center;}
+  .h-desc{margin:0 auto;max-width:100%;}
+  .h-btns{justify-content:center;}
+  .h-stats{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;}
+  .hst{width:calc(50% - 12px);padding:0 10px;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .t-grid{grid-template-columns:repeat(2,1fr);}
+  .b-grid{grid-template-columns:1fr 1fr;}
+  .c-grid.list-view .cc{flex-direction:column;}
+  .c-grid.list-view .cc-img{width:100%;}
+  .search-bar-wrap{gap:14px;}
+  .search-select{min-width:140px;}
+}
+@media(max-width:640px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{order:-1;}
+  .hero-left{padding-top:20px;}
+  .hero-img-main{aspect-ratio:16/10;}
+  .h-title{font-size:clamp(30px,8vw,52px);}
+  .h-desc{font-size:15px;}
+  .h-stats{flex-direction:row;justify-content:center;gap:8px;}
+  .hst{width:48%;padding:0;}
+  .h-btns{gap:10px;justify-content:center;}
+  .c-grid{grid-template-columns:1fr;}
+  .b-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .t-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .ft-top{grid-template-columns:1fr;}
+  .ft-bot{flex-direction:column;text-align:center;}
+  .search-bar-wrap{flex-direction:column;}
+  .search-input-wrap{min-width:100%;}
+  .search-select,.search-btn{width:100%;}
+  .filter-row{justify-content:center;}
+  .filter-row .fpill{flex:1 1 45%;min-width:120px;}
+  .cc-actions{flex-direction:column;}
+  .cc-enquire,.cc-add-cart{width:100%;}
+  .compare-tray{flex-direction:column;align-items:flex-start;}
+  .compare-tray .ct-items{width:100%;}
+}
+@media(max-width:420px){
+  .b-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .h-title{font-size:28px;}
+  .cc-specs{flex-wrap:wrap;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .hst{width:100%;}
+  .hero-left{padding-top:16px;}
+  .search-bar-wrap{padding:16px 12px;}
+  .m-drawer{padding:90px 18px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-logo">AK</div>
+  <div class="sp-name">AK Cars</div>
+  <div class="sp-tag">Puducherry's Finest · Sales & Exchange</div>
+  <div class="sp-bar-wrap"><div class="sp-bar"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Added to cart!</div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20I%20am%20interested%20in%20your%20vehicles." target="_blank" class="fwa" title="WhatsApp">
+  <div class="fwa-pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<button id="stb" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- CART OVERLAY + SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>🛒 My Enquiry List</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="ce-ico">🚗</div>
+      <p>No vehicles added yet</p>
+      <p style="font-size:12px">Browse and add vehicles to enquire</p>
+    </div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span>Total Value:</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-checkout" onclick="checkoutWA()">
+      📋 Send Enquiry List
+    </button>
+    <a href="https://wa.me/919361156405" target="_blank" class="btn-wa-order">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat Directly on WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- COMPARE MODAL -->
+<div class="compare-modal-overlay" id="compareModal">
+  <div class="compare-modal">
+    <div class="cm-head">
+      <h3>Vehicle Comparison</h3>
+      <button class="cm-close" onclick="closeCompare()">✕</button>
+    </div>
+    <div class="cm-body">
+      <div class="cm-grid" id="cmGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE TRAY -->
+<div class="compare-tray" id="compareTray">
+  <span class="ct-label">Compare</span>
+  <div class="ct-items" id="ctItems"></div>
+  <button class="ct-clear" onclick="clearCompare()">Clear</button>
+  <button class="ct-compare-btn" onclick="showCompareModal()">Compare Now →</button>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="n-logo">
+    <div class="n-logo-badge">AK</div>
+    <div class="n-logo-txt">
+      <span class="n1">AK Cars</span>
+      <span class="n2">Sales & Exchanging</span>
+    </div>
+  </a>
+  <ul class="n-links">
+    <li><a href="#cars">Cars</a></li>
+    <li><a href="#bikes">Bikes</a></li>
+    <li><a href="#exchange">Exchange</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="n-actions">
+    <button class="n-cart-btn" onclick="toggleCart()" title="Enquiry List">
+      🛒
+      <span class="cart-count" id="navCartCount" style="display:none">0</span>
+    </button>
+    <a href="https://wa.me/919361156405" target="_blank" class="n-wa-btn n-wa-btn-desktop">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <button class="n-ham" onclick="toggleMobileNav()" id="hamBtn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="m-drawer" id="mDrawer">
+  <button class="m-close" onclick="toggleMobileNav()">✕</button>
+  <a href="#cars" onclick="toggleMobileNav()">Cars</a>
+  <a href="#bikes" onclick="toggleMobileNav()">Bikes</a>
+  <a href="#exchange" onclick="toggleMobileNav()">Exchange</a>
+  <a href="#about" onclick="toggleMobileNav()">About</a>
+  <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+  <div class="m-cart-row">
+    <button onclick="toggleCart();toggleMobileNav();" style="background:var(--cream3);border:1.5px solid var(--border2);border-radius:12px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;">🛒 Enquiry List</button>
+    <a href="https://wa.me/919361156405" target="_blank" class="n-wa-btn" style="margin:0;">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-bg-circles"><div class="hbc1"></div><div class="hbc2"></div></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="h-tag"><div class="dot"></div><span>Puducherry's #1 Dealership</span></div>
+      <h1 class="h-title">
+        <span class="t1">Drive Your</span>
+        <span class="t2">Dream Vehicle</span>
+        <span class="t3">Today.</span>
+      </h1>
+      <p class="h-desc">Buy, sell & exchange certified cars and bikes at Puducherry's most trusted showroom. Every vehicle inspected, documented, and fairly priced.</p>
+      <div class="h-btns">
+        <a href="#cars" class="btn-primary">🚗 Browse Cars</a>
+        <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20I%20want%20to%20enquire." target="_blank" class="btn-secondary">💬 WhatsApp Us</a>
+      </div>
+      <div class="h-stats">
+        <div class="hst"><div class="hst-n" data-target="500">0</div><div class="hst-l">Cars Sold</div></div>
+        <div class="hst"><div class="hst-n" data-target="12">0</div><div class="hst-l">Years Trust</div></div>
+        <div class="hst"><div class="hst-n" data-target="150">0</div><div class="hst-l">In Stock</div></div>
+        <div class="hst"><div class="hst-n" data-target="98">0</div><div class="hst-l">% Happy</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="h-corner-deco"></div>
+      <div class="hero-img-main">
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=85&auto=format&fit=crop" alt="Premium Car">
+      </div>
+      <div class="h-float-card">
+        <div class="hfc-label">Live Stock</div>
+        <div class="hfc-nums">
+          <div class="hfc-n">80+<small>Cars</small></div>
+          <div class="hfc-n">70+<small>Bikes</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="t-track">
+    <div class="t-item"><div class="t-sep"></div>Cars For Sale</div>
+    <div class="t-item"><div class="t-sep"></div>Bikes For Sale</div>
+    <div class="t-item"><div class="t-sep"></div>Vehicle Exchange</div>
+    <div class="t-item"><div class="t-sep"></div>Free Inspection</div>
+    <div class="t-item"><div class="t-sep"></div>Easy Finance</div>
+    <div class="t-item"><div class="t-sep"></div>RC Transfer</div>
+    <div class="t-item"><div class="t-sep"></div>Best Price Guaranteed</div>
+    <div class="t-item"><div class="t-sep"></div>Same Day Exchange</div>
+    <div class="t-item"><div class="t-sep"></div>Cars For Sale</div>
+    <div class="t-item"><div class="t-sep"></div>Bikes For Sale</div>
+    <div class="t-item"><div class="t-sep"></div>Vehicle Exchange</div>
+    <div class="t-item"><div class="t-sep"></div>Free Inspection</div>
+    <div class="t-item"><div class="t-sep"></div>Easy Finance</div>
+    <div class="t-item"><div class="t-sep"></div>RC Transfer</div>
+    <div class="t-item"><div class="t-sep"></div>Best Price Guaranteed</div>
+    <div class="t-item"><div class="t-sep"></div>Same Day Exchange</div>
+  </div>
+</div>
+
+<!-- ═══ CARS ═══ -->
+<section class="sec sec-alt" id="cars">
+  <div class="sec-max">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:clamp(32px,4vw,50px);">
+      <div>
+        <div class="s-label"><div class="s-label-line"></div><span>Our Inventory</span></div>
+        <h2 class="s-title">Car <em>Collection</em></h2>
+        <p class="s-desc">From budget hatchbacks to premium SUVs — all certified & road-ready.</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-primary" onclick="toggleCart()" style="padding:11px 20px;font-size:12px;">🛒 View List (<span id="cartCountBtn">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="search-bar-wrap rv d1">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="carSearch" placeholder="Search brand, model…" oninput="searchCars()">
+      </div>
+      <select class="search-select" id="fuelFilter" onchange="filterGrid()">
+        <option value="">All Fuel Types</option>
+        <option value="petrol">Petrol</option>
+        <option value="diesel">Diesel</option>
+        <option value="cng">CNG</option>
+        <option value="electric">Electric</option>
+      </select>
+      <select class="search-select" id="transFilter" onchange="filterGrid()">
+        <option value="">All Transmission</option>
+        <option value="manual">Manual</option>
+        <option value="auto">Automatic</option>
+        <option value="cvt">CVT</option>
+      </select>
+      <button class="search-btn" onclick="filterGrid()">Search</button>
+    </div>
+
+    <div class="filter-row rv d2">
+      <button class="fpill on" onclick="filterC(this,'all')">All Cars</button>
+      <button class="fpill" onclick="filterC(this,'budget')">Budget</button>
+      <button class="fpill" onclick="filterC(this,'mid')">Mid Range</button>
+      <button class="fpill" onclick="filterC(this,'premium')">Premium</button>
+      <button class="fpill" onclick="filterC(this,'suv')">SUV</button>
+      <button class="fpill" onclick="filterC(this,'sedan')">Sedan</button>
+      <button class="fpill" onclick="filterC(this,'exchange')">For Exchange</button>
+    </div>
+
+    <div class="grid-topbar rv d3">
+      <div class="grid-count">Showing <strong id="cCount">9</strong> vehicles</div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <div class="sort-wrap">
+          <label>Sort:</label>
+          <select onchange="sortCars(this.value)">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="year-desc">Newest First</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn on" onclick="setView('grid',this)" title="Grid">⊞</button>
+          <button class="view-btn" onclick="setView('list',this)" title="List">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-grid" id="cGrid">
+
+      <div class="cc rv d1" data-c="budget" data-fuel="petrol" data-trans="manual" data-price="380000" data-year="2020" data-name="Maruti Alto 800">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/736x/a7/2f/e1/a72fe196b0f8beaf1e95baeaf9f97dde.jpg" alt="Maruti Alto 800" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-sale">For Sale</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>3,80,000</div>
+            <button class="cc-compare" data-id="1" onclick="addCompare(this,'Maruti Alto 800','2020','₹3,80,000','https://i.pinimg.com/736x/a7/2f/e1/a72fe196b0f8beaf1e95baeaf9f97dde.jpg','Petrol','38,000 km','Manual','2020')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Budget · Hatchback</div>
+          <div class="cc-name">Maruti Alto 800</div>
+          <div class="cc-yr">2020 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Petrol</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">38K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Manual</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Maruti%20Alto%20800%202020%20-%20%E2%82%B93%2C80%2C000.%20Please%20share%20details." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Maruti Alto 800','2020','₹3,80,000','https://i.pinimg.com/736x/a7/2f/e1/a72fe196b0f8beaf1e95baeaf9f97dde.jpg',380000)" title="Add to enquiry list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d2" data-c="budget" data-fuel="petrol" data-trans="manual" data-price="480000" data-year="2019" data-name="Maruti Swift VXI">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/736x/52/48/6b/52486bea4469504a8937ac084302e601.jpg" alt="Maruti Swift" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-hot">🔥 Hot Deal</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>4,80,000</div>
+            <button class="cc-compare" data-id="2" onclick="addCompare(this,'Maruti Swift VXI','2019','₹4,80,000','https://i.pinimg.com/736x/52/48/6b/52486bea4469504a8937ac084302e601.jpg','Petrol','52,000 km','Manual','2019')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Budget · Hatchback</div>
+          <div class="cc-name">Maruti Swift VXI</div>
+          <div class="cc-yr">2019 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Petrol</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">52K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Manual</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Maruti%20Swift%20VXI%202019%20-%20%E2%82%B94%2C80%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Maruti Swift VXI','2019','₹4,80,000','https://i.pinimg.com/736x/52/48/6b/52486bea4469504a8937ac084302e601.jpg',480000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d3" data-c="mid sedan" data-fuel="petrol" data-trans="cvt" data-price="875000" data-year="2019" data-name="Honda City ZX CVT">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/1200x/53/05/da/5305da8b96c637065b1456f671485179.jpg" alt="Honda City" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-new">New Arrival</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>8,75,000</div>
+            <button class="cc-compare" data-id="3" onclick="addCompare(this,'Honda City ZX CVT','2019','₹8,75,000','https://i.pinimg.com/736x/53/05/da/5305da8b96c637065b1456f671485179.jpg','Petrol','64,000 km','CVT Auto','2019')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Mid Range · Sedan</div>
+          <div class="cc-name">Honda City ZX CVT</div>
+          <div class="cc-yr">2019 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Petrol</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">64K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">CVT</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Honda%20City%20ZX%202019%20-%20%E2%82%B98%2C75%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Honda City ZX CVT','2019','₹8,75,000','https://i.pinimg.com/736x/53/05/da/5305da8b96c637065b1456f671485179.jpg',875000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d4" data-c="mid suv exchange" data-fuel="petrol" data-trans="manual" data-price="1020000" data-year="2022" data-name="Tata Nexon XZ+">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/736x/c8/c8/82/c8c8827ec13f765d98d4017d321f3cd0.jpg" alt="Tata Nexon" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-exc">For Exchange</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>10,20,000</div>
+            <button class="cc-compare" data-id="4" onclick="addCompare(this,'Tata Nexon XZ+','2022','₹10,20,000','https://i.pinimg.com/736x/c8/c8/82/c8c8827ec13f765d98d4017d321f3cd0.jpg','Petrol','22,000 km','Manual','2022')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Mid Range · Compact SUV</div>
+          <div class="cc-name">Tata Nexon XZ+</div>
+          <div class="cc-yr">2022 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Petrol</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">22K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Manual</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Tata%20Nexon%20XZ%2B%202022%20-%20%E2%82%B910%2C20%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Tata Nexon XZ+','2022','₹10,20,000','https://i.pinimg.com/736x/c8/c8/82/c8c8827ec13f765d98d4017d321f3cd0.jpg',1020000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d5" data-c="premium suv" data-fuel="diesel" data-trans="auto" data-price="1450000" data-year="2023" data-name="Hyundai Creta SX(O)">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/736x/b2/4a/53/b24a53ce81bd989c53c9110217fdd2b6.jpg" alt="Hyundai Creta" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-prem">✦ Premium</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>14,50,000</div>
+            <button class="cc-compare" data-id="5" onclick="addCompare(this,'Hyundai Creta SX(O)','2023','₹14,50,000','https://i.pinimg.com/736x/b2/4a/53/b24a53ce81bd989c53c9110217fdd2b6.jpg','Diesel','18,000 km','DCT Auto','2023')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Premium · Compact SUV</div>
+          <div class="cc-name">Hyundai Creta SX(O)</div>
+          <div class="cc-yr">2023 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Diesel</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">18K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">DCT</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Hyundai%20Creta%20SX(O)%202023%20-%20%E2%82%B914%2C50%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Hyundai Creta SX(O)','2023','₹14,50,000','https://i.pinimg.com/736x/b2/4a/53/b24a53ce81bd989c53c9110217fdd2b6.jpg',1450000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d6" data-c="premium suv exchange" data-fuel="diesel" data-trans="auto" data-price="1850000" data-year="2023" data-name="Mahindra Scorpio N Z8">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/1200x/e7/bd/b3/e7bdb34ba388ef05de7beb7d9b939f99.jpg" alt="Mahindra Scorpio" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-prem">✦ Premium</span><span class="cc-badge b-exc">Exchange</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>18,50,000</div>
+            <button class="cc-compare" data-id="6" onclick="addCompare(this,'Mahindra Scorpio N Z8','2023','₹18,50,000','https://i.pinimg.com/736x/8b/4a/53/8b4a53ce81bd989c53c9110217fdd2b6.jpg','Diesel','20,000 km','Auto','2023')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Premium · Full-size SUV</div>
+          <div class="cc-name">Mahindra Scorpio N Z8</div>
+          <div class="cc-yr">2023 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Diesel</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">20K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Auto</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Mahindra%20Scorpio%20N%20Z8%202023%20-%20%E2%82%B918%2C50%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Mahindra Scorpio N Z8','2023','₹18,50,000','https://i.pinimg.com/736x/8b/4a/53/8b4a53ce81bd989c53c9110217fdd2b6.jpg',1850000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d1" data-c="premium suv" data-fuel="diesel" data-trans="auto" data-price="1680000" data-year="2021" data-name="Toyota Innova Crysta">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/736x/fe/06/e8/fe06e806e54977870bf1d65a60e63293.jpg" alt="Toyota Innova" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-prem">✦ Premium</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>16,80,000</div>
+            <button class="cc-compare" data-id="7" onclick="addCompare(this,'Toyota Innova Crysta','2021','₹16,80,000','https://i.pinimg.com/736x/fe/06/e8/fe06e806e54977870bf1d65a60e63293.jpg','Diesel','52,000 km','Auto','2021')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Premium · MUV</div>
+          <div class="cc-name">Toyota Innova Crysta</div>
+          <div class="cc-yr">2021 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Diesel</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">52K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Auto</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Toyota%20Innova%20Crysta%202021%20-%20%E2%82%B916%2C80%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Toyota Innova Crysta','2021','₹16,80,000','https://i.pinimg.com/736x/fe/06/e8/fe06e806e54977870bf1d65a60e63293.jpg',1680000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d2" data-c="mid exchange" data-fuel="petrol" data-trans="manual" data-price="720000" data-year="2022" data-name="Tata Altroz XZ+">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/1200x/5f/1c/3d/5f1c3d39272088af0a4a3a7d3bc8ec99.jpg" alt="Tata Altroz" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-exc">For Exchange</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>7,20,000</div>
+            <button class="cc-compare" data-id="8" onclick="addCompare(this,'Tata Altroz XZ+','2022','₹7,20,000','https://i.pinimg.com/736x/5f/1c/3d/5f1c3d39272088af0a4a3a7d3bc8ec99.jpg','Petrol','28,000 km','Manual','2022')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Mid Range · Hatchback</div>
+          <div class="cc-name">Tata Altroz XZ+</div>
+          <div class="cc-yr">2022 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Petrol</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">28K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Manual</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Tata%20Altroz%20XZ%2B%202022%20-%20%E2%82%B97%2C20%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Tata Altroz XZ+','2022','₹7,20,000','https://i.pinimg.com/736x/5f/1c/3d/5f1c3d39272088af0a4a3a7d3bc8ec99.jpg',720000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cc rv d3" data-c="budget" data-fuel="petrol" data-trans="manual" data-price="550000" data-year="2021" data-name="Hyundai i20 Sportz">
+        <div class="cc-img">
+          <img src="https://i.pinimg.com/1200x/8a/e8/58/8ae858ca906bf0540ccaf0c00e33517d.jpg" alt="Hyundai i20" loading="lazy">
+          <div class="cc-badges"><span class="cc-badge b-new">New Arrival</span></div>
+          <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+          <div class="cc-price-wrap">
+            <div class="cc-price"><sup>₹</sup>5,50,000</div>
+            <button class="cc-compare" data-id="9" onclick="addCompare(this,'Hyundai i20 Sportz','2021','₹5,50,000','https://i.pinimg.com/736x/8a/e8/58/8ae858ca906bf0540ccaf0c00e33517d.jpg','Petrol','32,000 km','Manual','2021')">Compare</button>
+          </div>
+        </div>
+        <div class="cc-body">
+          <div class="cc-cat">Budget · Hatchback</div>
+          <div class="cc-name">Hyundai i20 Sportz</div>
+          <div class="cc-yr">2021 · Single Owner</div>
+          <div class="cc-specs">
+            <div class="csp"><div class="csp-ico">⛽</div><div class="csp-val">Petrol</div><div class="csp-lbl">Fuel</div></div>
+            <div class="csp"><div class="csp-ico">📍</div><div class="csp-val">32K km</div><div class="csp-lbl">Odometer</div></div>
+            <div class="csp"><div class="csp-ico">⚙️</div><div class="csp-val">Manual</div><div class="csp-lbl">Gearbox</div></div>
+            <div class="csp"><div class="csp-ico">👤</div><div class="csp-val">1st</div><div class="csp-lbl">Owner</div></div>
+          </div>
+          <div class="cc-divider"></div>
+          <div class="cc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Hyundai%20i20%20Sportz%202021%20-%20%E2%82%B95%2C50%2C000." target="_blank" class="cc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire on WhatsApp
+            </a>
+            <button class="cc-add-cart" onclick="addToCart('Hyundai i20 Sportz','2021','₹5,50,000','https://i.pinimg.com/736x/8a/e8/58/8ae858ca906bf0540ccaf0c00e33517d.jpg',550000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cGrid -->
+  </div>
+</section>
+
+<!-- ═══ BIKES ═══ -->
+<section class="sec sec-white" id="bikes">
+  <div class="sec-max">
+    <div class="rv" style="margin-bottom:clamp(32px,4vw,50px);">
+      <div class="s-label"><div class="s-label-line"></div><span>Two Wheelers</span></div>
+      <h2 class="s-title">Bike <em>Collection</em></h2>
+      <p class="s-desc">Top motorcycles & scooters — serviced, certified, and priced right. Add to list and send one WhatsApp enquiry for multiple bikes.</p>
+    </div>
+    <div class="b-grid">
+
+      <div class="bc rv d1">
+        <div class="bc-img">
+          <img src="http://i.pinimg.com/736x/ce/0a/83/ce0a83b7b13f00997fe66e7a8e3d4d74.jpg" alt="Royal Enfield" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">Royal Enfield</div>
+          <div class="bc-name">Bullet 350 Classic</div>
+          <div class="bc-yr">2021 · 18,000 km</div>
+          <div class="bc-price"><sup>₹</sup>1,45,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Royal%20Enfield%20Bullet%20350%20-%20%E2%82%B91%2C45%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('RE Bullet 350','2021','₹1,45,000','https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Royal%20Enfield%20Bullet%20350%20-%20%E2%82%B91%2C45%2C000.',145000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d2">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/736x/23/77/91/237791447010211b58c4d3de94fd3fa0.jpg" alt="Honda Activa" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">Honda</div>
+          <div class="bc-name">Activa 6G</div>
+          <div class="bc-yr">2022 · 12,000 km</div>
+          <div class="bc-price"><sup>₹</sup>72,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Honda%20Activa%206G%20-%20%E2%82%B972%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('Honda Activa 6G','2022','₹72,000','https://i.pinimg.com/736x/23/77/91/237791447010211b58c4d3de94fd3fa0.jpg',72000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d3">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/736x/cd/6d/be/cd6dbe07bd26f8e42e89e2d3c6455712.jpg" alt="Bajaj Pulsar" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">Bajaj</div>
+          <div class="bc-name">Pulsar NS200</div>
+          <div class="bc-yr">2021 · 22,000 km</div>
+          <div class="bc-price"><sup>₹</sup>95,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Bajaj%20Pulsar%20NS200%20-%20%E2%82%B995%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('Bajaj Pulsar NS200','2021','₹95,000','https://i.pinimg.com/736x/cd/6d/be/cd6dbe07bd26f8e42e89e2d3c6455712.jpg',95000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d4">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/1200x/66/ca/56/66ca5636a73fa0ca0ec2a4ec4e47752d.jpg" alt="KTM Duke" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">KTM</div>
+          <div class="bc-name">Duke 200</div>
+          <div class="bc-yr">2022 · 15,000 km</div>
+          <div class="bc-price"><sup>₹</sup>1,25,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20KTM%20Duke%20200%20-%20%E2%82%B91%2C25%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('KTM Duke 200','2022','₹1,25,000','https://i.pinimg.com/736x/4a/f2/fa/4af2faea7995c2e95c996b8b436b2cf3.jpg',125000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d5">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/736x/4a/f2/fa/4af2faea7995c2e95c996b8b436b2cf3.jpg" alt="Yamaha MT-15" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">Yamaha</div>
+          <div class="bc-name">MT-15 V2</div>
+          <div class="bc-yr">2022 · 19,000 km</div>
+          <div class="bc-price"><sup>₹</sup>1,10,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Yamaha%20MT-15%20V2%20-%20%E2%82%B91%2C10%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('Yamaha MT-15 V2','2022','₹1,10,000','https://i.pinimg.com/736x/4a/f2/fa/4af2faea7995c2e95c996b8b436b2cf3.jpg',110000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d6">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/736x/d3/d2/ab/d3d2ab2d541cfcfad86dd1eea9bf778c.jpg" alt="TVS Jupiter" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">TVS</div>
+          <div class="bc-name">Jupiter 125</div>
+          <div class="bc-yr">2023 · 8,000 km</div>
+          <div class="bc-price"><sup>₹</sup>68,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20TVS%20Jupiter%20125%20-%20%E2%82%B968%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('TVS Jupiter 125','2023','₹68,000','https://i.pinimg.com/736x/d3/d2/ab/d3d2ab2d541cfcfad86dd1eea9bf778c.jpg',68000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d1">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/1200x/da/c1/70/dac170f0ae4eff2022cafbe855ddc5f2.jpg" alt="Hero Splendor" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">Hero</div>
+          <div class="bc-name">Splendor Plus</div>
+          <div class="bc-yr">2022 · 14,000 km</div>
+          <div class="bc-price"><sup>₹</sup>55,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Hero%20Splendor%20Plus%20-%20%E2%82%B955%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('Hero Splendor Plus','2022','₹55,000','https://i.pinimg.com/736x/da/c1/70/dac170f0ae4eff2022cafbe855ddc5f2.jpg',55000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc rv d2">
+        <div class="bc-img">
+          <img src="https://i.pinimg.com/736x/8f/96/3f/8f963fcdeacd828cacfa2bf9d3d16ae0.jpg" alt="Suzuki Access" loading="lazy">
+          <button class="bc-wl" onclick="toggleWish(this)">🤍</button>
+        </div>
+        <div class="bc-body">
+          <div class="bc-brand">Suzuki</div>
+          <div class="bc-name">Access 125</div>
+          <div class="bc-yr">2022 · 10,000 km</div>
+          <div class="bc-price"><sup>₹</sup>65,000</div>
+          <div class="bc-actions">
+            <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20Interested%20in%20Suzuki%20Access%20125%20-%20%E2%82%B965%2C000." target="_blank" class="bc-enquire">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enquire
+            </a>
+            <button class="bc-cart" onclick="addToCart('Suzuki Access 125','2022','₹65,000','https://i.pinimg.com/736x/8f/96/3f/8f963fcdeacd828cacfa2bf9d3d16ae0.jpg',65000)" title="Add to list">🛒</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXCHANGE ═══ -->
+<section class="sec exc-sec" id="exchange">
+  <div class="sec-max">
+    <div class="exc-grid">
+      <div class="rv-l">
+        <div class="s-label"><div class="s-label-line"></div><span>Exchange Program</span></div>
+        <h2 class="s-title" style="color:var(--white);">Trade Your Old,<br><em>Get Something New</em></h2>
+        <p class="s-desc" style="color:rgba(255,251,240,0.55);margin-bottom:0;">Upgrade without hassle. Get the fairest valuation in Puducherry and drive home your new vehicle the same day.</p>
+        <div class="exc-steps">
+          <div class="exc-step"><div class="exc-num">1</div><div class="exc-info"><h4>Bring Your Vehicle</h4><p>Walk in any time — no appointment needed. All brands accepted.</p></div></div>
+          <div class="exc-step"><div class="exc-num">2</div><div class="exc-info"><h4>Free Expert Valuation</h4><p>Certified 30-minute assessment. Best market price, no deductions.</p></div></div>
+          <div class="exc-step"><div class="exc-num">3</div><div class="exc-info"><h4>Drive Away Happy</h4><p>Choose from 150+ vehicles and pay only the difference.</p></div></div>
+        </div>
+        <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20I%20want%20to%20exchange%20my%20vehicle." target="_blank" class="btn-primary">
+          <svg style="width:17px;height:17px;fill:var(--ink);" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Start Exchange on WhatsApp
+        </a>
+      </div>
+      <div class="exc-cards rv-r">
+        <div class="exc-card"><div class="exc-icon">🚗</div><div><h4>Any Car Accepted</h4><p>Any brand, condition, or year</p></div></div>
+        <div class="exc-card"><div class="exc-icon">🏍️</div><div><h4>Bikes & Scooters Too</h4><p>Two-wheelers welcome for upgrade</p></div></div>
+        <div class="exc-card"><div class="exc-icon">💰</div><div><h4>Best Market Value</h4><p>Transparent pricing, no hidden cuts</p></div></div>
+        <div class="exc-card" style="border-color:rgba(232,160,32,0.4);background:rgba(232,160,32,0.08);"><div class="exc-icon">⚡</div><div><h4>Same-Day Exchange</h4><p>Complete the deal and drive home today</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="sec sec-alt" id="about">
+  <div class="sec-max">
+    <div class="rv sec-center" style="max-width:480px;margin:0 auto clamp(36px,5vw,60px);">
+      <div class="s-label" style="justify-content:center;"><div class="s-label-line"></div><span>Why AK Cars</span><div class="s-label-line"></div></div>
+      <h2 class="s-title">Our <em>Promise</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="wc rv d1"><div class="wc-num">01</div><div class="wc-icon">🏆</div><h4>12+ Years of Trust</h4><p>Over a decade of honest, transparent service in Puducherry — thousands of satisfied customers.</p></div>
+      <div class="wc rv d2"><div class="wc-num">02</div><div class="wc-icon">🔍</div><h4>80-Point Inspection</h4><p>Every vehicle rigorously checked by certified mechanics before it hits the showroom floor.</p></div>
+      <div class="wc rv d3"><div class="wc-num">03</div><div class="wc-icon">💸</div><h4>Best Price Guaranteed</h4><p>We match any verified competitor quote. Most competitive deals in Puducherry, period.</p></div>
+      <div class="wc rv d4"><div class="wc-num">04</div><div class="wc-icon">📋</div><h4>Full Documentation</h4><p>RC transfer, insurance, finance — we handle all paperwork so you drive away stress-free.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="sec sec-white">
+  <div class="sec-max">
+    <div class="rv" style="margin-bottom:clamp(32px,4vw,50px);">
+      <div class="s-label"><div class="s-label-line"></div><span>Customer Reviews</span></div>
+      <h2 class="s-title">What People <em>Say</em></h2>
+    </div>
+    <div class="t-grid">
+      <div class="tc rv d1"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-text">Bought a Hyundai Creta from AK Cars — completely smooth experience, no hidden charges. Best price in Puducherry! Their WhatsApp support is super fast.</p><div class="tc-auth"><div class="tc-av">👨</div><div><div class="tc-name">Ramesh Kumar</div><div class="tc-role">Purchased Hyundai Creta</div></div></div></div>
+      <div class="tc rv d2"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-text">Exchanged my old Swift for a Nexon — got an incredible valuation and completed the exchange in just 3 hours. Absolutely recommend AK Cars!</p><div class="tc-auth"><div class="tc-av">👩</div><div><div class="tc-name">Priya Anand</div><div class="tc-role">Vehicle Exchange</div></div></div></div>
+      <div class="tc rv d3"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><p class="tc-text">Got my Royal Enfield at a fantastic price — fully serviced and mint condition. Most trustworthy dealer I've seen in Puducherry in years!</p><div class="tc-auth"><div class="tc-av">👨</div><div><div class="tc-name">Karthik Rajan</div><div class="tc-role">Purchased Royal Enfield</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="sec cta-sec" id="contact">
+  <div class="sec-max">
+    <div class="cta-inner rv">
+      <div class="s-label" style="justify-content:center;margin-bottom:12px;"><div class="s-label-line" style="background:rgba(26,18,6,0.3);"></div><span style="color:rgba(26,18,6,0.6);">Contact Us</span><div class="s-label-line" style="background:rgba(26,18,6,0.3);"></div></div>
+      <h2>Ready for Your<br>Dream Vehicle?</h2>
+      <p>Chat with us right now on WhatsApp — our team replies instantly and will help you find the perfect car or bike at the best price.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/919361156405?text=Hello%20AK%20Cars!%20I%20want%20to%20enquire%20about%20your%20vehicles." target="_blank" class="btn-dark">💬 Chat on WhatsApp</a>
+        <a href="tel:+919361156405" class="btn-white">📞 +91 93611 56405</a>
+      </div>
+      <div class="info-grid">
+        <div class="ic rv d1"><div class="ic-ico">📍</div><div><h5>Location</h5><p>Puducherry – 605001</p></div></div>
+        <div class="ic rv d2"><div class="ic-ico">📞</div><div><h5>Call / WhatsApp</h5><p>+91 93611 56405</p></div></div>
+        <div class="ic rv d3"><div class="ic-ico">⏰</div><div><h5>Working Hours</h5><p>Mon–Sat 9AM–7:30PM<br>Sun 10AM–4PM</p></div></div>
+        <div class="ic rv d4"><div class="ic-ico">✅</div><div><h5>Certified</h5><p>Trusted since 2012<br>500+ vehicles sold</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="sec-max">
+    <div class="ft-top">
+      <div class="fb">
+        <div class="fb-logo">
+          <div class="badge">AK</div>
+          <div><div class="nm">AK Cars</div><div class="tg">Sales & Exchanging</div></div>
+        </div>
+        <p>Puducherry's most trusted car & bike dealership. Buy, sell & exchange with total transparency and the best prices. Serving Puducherry since 2012.</p>
+      </div>
+      <div class="fc">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#cars">Car Collection</a></li>
+          <li><a href="#bikes">Bike Collection</a></li>
+          <li><a href="#exchange">Exchange Program</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Buy a Car / Bike</a></li>
+          <li><a href="#">Sell Your Vehicle</a></li>
+          <li><a href="#">Vehicle Exchange</a></li>
+          <li><a href="#">Finance / EMI</a></li>
+          <li><a href="#">RC Transfer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p>© 2024 AK Cars Sales & Exchanging · Puducherry, India · +91 93611 56405</p>
+      <div class="socs">
+        <a href="#" class="soc">📘</a>
+        <a href="#" class="soc">📸</a>
+        <a href="https://wa.me/919361156405" class="soc" target="_blank">💬</a>
+        <a href="#" class="soc">▶️</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══ SPLASH ═══ */
+setTimeout(()=>{
+  document.getElementById('splash').classList.add('away');
+  document.body.style.overflow='';
+  runCounters();
+},2800);
+document.body.style.overflow='hidden';
+
+/* ═══ COUNTER ═══ */
+function runCounters(){
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const t=+el.dataset.target;
+    let cur=0;const step=Math.ceil(t/50);
+    const iv=setInterval(()=>{
+      cur=Math.min(cur+step,t);
+      el.textContent=cur+(t===98?'%':'+');
+      if(cur>=t)clearInterval(iv);
+    },28);
+  });
+}
+
+/* ═══ NAV ═══ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',scrollY>40);
+  document.getElementById('stb').classList.toggle('show',scrollY>600);
+});
+
+/* ═══ MOBILE NAV ═══ */
+function toggleMobileNav(){
+  const d=document.getElementById('mDrawer');
+  d.classList.toggle('open');
+}
+
+/* ═══ CART STATE ═══ */
+let cart=[];
+function updateCartUI(){
+  const c=cart.length;
+  const cc=document.getElementById('navCartCount');
+  const ccb=document.getElementById('cartCountBtn');
+  if(cc){cc.textContent=c;cc.style.display=c>0?'flex':'none';}
+  if(ccb)ccb.textContent=c;
+  const ci=document.getElementById('cartItems');
+  const ct=document.getElementById('cartTotal');
+  if(!ci)return;
+  if(cart.length===0){
+    ci.innerHTML='<div class="cart-empty"><div class="ce-ico">🚗</div><p>No vehicles added yet</p><p style="font-size:12px">Browse and add vehicles to enquire</p></div>';
+    ct.textContent='₹0';
+    return;
+  }
+  let total=0;
+  ci.innerHTML=cart.map((item,i)=>`
+    <div class="cart-item">
+      <div class="ci-img"><img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"></div>
+      <div class="ci-body">
+        <div class="ci-name">${item.name}</div>
+        <div class="ci-year">${item.year}</div>
+        <div class="ci-price">${item.price}</div>
+      </div>
+      <button class="ci-rm" onclick="removeFromCart(${i})">✕</button>
+    </div>
+  `).join('');
+  cart.forEach(item=>total+=item.rawPrice);
+  ct.textContent='₹'+total.toLocaleString('en-IN');
+}
+
+function addToCart(name,year,price,img,rawPrice){
+  if(cart.find(c=>c.name===name)){showToast('Already in your list!','⚠️');return;}
+  cart.push({name,year,price,img,rawPrice});
+  updateCartUI();
+  showToast(`${name} added to list!`,'✅');
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCartUI();
+}
+
+function toggleCart(){
+  const s=document.getElementById('cartSidebar');
+  const o=document.getElementById('cartOverlay');
+  s.classList.toggle('open');
+  o.classList.toggle('open');
+}
+
+function checkoutWA(){
+  if(cart.length===0){showToast('Add vehicles first','⚠️');return;}
+  let msg='Hello AK Cars! I am interested in the following vehicles:%0A%0A';
+  cart.forEach((c,i)=>{msg+=`${i+1}. ${c.name} (${c.year}) - ${c.price}%0A`;});
+  msg+='%0APlease share details and availability. Thank you!';
+  window.open(`https://wa.me/919361156405?text=${msg}`,'_blank');
+}
+
+/* ═══ TOAST ═══ */
+let toastTimer;
+function showToast(msg,icon='✅'){
+  const t=document.getElementById('toast');
+  t.textContent=icon+' '+msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ═══ WISHLIST ═══ */
+function toggleWish(btn){
+  const wished=btn.classList.toggle('wished');
+  btn.textContent=wished?'❤️':'🤍';
+}
+
+/* ═══ FILTER CARS ═══ */
+function filterC(btn,cat){
+  document.querySelectorAll('.fpill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const cards=document.querySelectorAll('#cGrid .cc');
+  let count=0;
+  cards.forEach(c=>{
+    const cs=c.dataset.c||'';
+    const show=cat==='all'||cs.includes(cat);
+    c.style.display=show?'':'none';
+    if(show)count++;
+  });
+  document.getElementById('cCount').textContent=count;
+}
+
+function searchCars(){filterGrid();}
+
+function filterGrid(){
+  const q=(document.getElementById('carSearch').value||'').toLowerCase();
+  const fuel=(document.getElementById('fuelFilter').value||'').toLowerCase();
+  const trans=(document.getElementById('transFilter').value||'').toLowerCase();
+  const cards=document.querySelectorAll('#cGrid .cc');
+  let count=0;
+  cards.forEach(c=>{
+    const name=(c.dataset.name||'').toLowerCase();
+    const cf=(c.dataset.fuel||'').toLowerCase();
+    const ct=(c.dataset.trans||'').toLowerCase();
+    const matchQ=!q||name.includes(q);
+    const matchF=!fuel||cf.includes(fuel);
+    const matchT=!trans||ct.includes(trans);
+    const show=matchQ&&matchF&&matchT;
+    c.style.display=show?'':'none';
+    if(show)count++;
+  });
+  document.getElementById('cCount').textContent=count;
+}
+
+function sortCars(val){
+  const grid=document.getElementById('cGrid');
+  const cards=[...grid.querySelectorAll('.cc')];
+  cards.sort((a,b)=>{
+    if(val==='price-asc')return+a.dataset.price - +b.dataset.price;
+    if(val==='price-desc')return+b.dataset.price - +a.dataset.price;
+    if(val==='year-desc')return+b.dataset.year - +a.dataset.year;
+    return 0;
+  });
+  cards.forEach(c=>grid.appendChild(c));
+}
+
+/* ═══ VIEW TOGGLE ═══ */
+function setView(type,btn){
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const g=document.getElementById('cGrid');
+  if(type==='list')g.classList.add('list-view');
+  else g.classList.remove('list-view');
+}
+
+/* ═══ COMPARE ═══ */
+let compareList=[];
+function addCompare(btn,name,year,price,img,fuel,km,trans,yearN){
+  const id=btn.dataset.id;
+  if(compareList.find(c=>c.id===id)){
+    btn.classList.remove('on');
+    compareList=compareList.filter(c=>c.id!==id);
+  } else {
+    if(compareList.length>=3){showToast('Max 3 vehicles to compare','⚠️');return;}
+    btn.classList.add('on');
+    compareList.push({id,name,year,price,img,fuel,km,trans});
+  }
+  updateCompareTray();
+}
+
+function updateCompareTray(){
+  const tray=document.getElementById('compareTray');
+  const items=document.getElementById('ctItems');
+  if(compareList.length===0){tray.classList.remove('open');return;}
+  tray.classList.add('open');
+  items.innerHTML=compareList.map(c=>`
+    <div class="ct-item">
+      ${c.name}
+      <button class="ct-rm" onclick="removeCompare('${c.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeCompare(id){
+  compareList=compareList.filter(c=>c.id!==id);
+  document.querySelectorAll('.cc-compare').forEach(b=>{if(b.dataset.id===id)b.classList.remove('on');});
+  updateCompareTray();
+}
+
+function clearCompare(){
+  compareList=[];
+  document.querySelectorAll('.cc-compare').forEach(b=>b.classList.remove('on'));
+  updateCompareTray();
+}
+
+function showCompareModal(){
+  const grid=document.getElementById('cmGrid');
+  grid.innerHTML=compareList.map(c=>`
+    <div class="cm-card">
+      <div class="cm-car-img"><img src="${c.img}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="cm-car-name">${c.name}</div>
+      <div class="cm-car-price">${c.price}</div>
+      <table class="cm-specs-table">
+        <tr><td>Year</td><td>${c.year}</td></tr>
+        <tr><td>Fuel</td><td>${c.fuel}</td></tr>
+        <tr><td>Odometer</td><td>${c.km}</td></tr>
+        <tr><td>Gearbox</td><td>${c.trans}</td></tr>
+        <tr><td>Owner</td><td>1st Owner</td></tr>
+      </table>
+    </div>
+  `).join('');
+  document.getElementById('compareModal').classList.add('open');
+}
+
+function closeCompare(){
+  document.getElementById('compareModal').classList.remove('open');
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:0.08});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
